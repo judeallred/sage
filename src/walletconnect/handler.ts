@@ -28,6 +28,8 @@ import {
 import {
   handleCancelOffer,
   handleCreateOffer,
+  handleGetAllOffers,
+  handleGetOfferRecord,
   handleTakeOffer,
 } from './commands/offers';
 import { t } from '@lingui/core/macro';
@@ -94,6 +96,10 @@ export const handleCommand = async (
       return await handleTakeOffer(parseCommand(command, params), context);
     case 'chia_cancelOffer':
       return await handleCancelOffer(parseCommand(command, params), context);
+    case 'chia_getAllOffers':
+      return await handleGetAllOffers(parseCommand(command, params));
+    case 'chia_getOfferRecord':
+      return await handleGetOfferRecord(parseCommand(command, params));
     case 'chia_getNfts':
       return await handleGetNfts(parseCommand(command, params));
     case 'chia_getWalletBalances':
